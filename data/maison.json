@@ -586,7 +586,7 @@
   },
   "paye": {
    "especes": 9250,
-   "factures": 21418
+   "factures": 26088
   },
   "factures": [
    {
@@ -606,6 +606,12 @@
     "date": "2026-10-29",
     "montant": 5500.0,
     "note": "Un virement le 29/10"
+   },
+   {
+    "ref": "Dernière facture",
+    "date": "2026-11-30",
+    "montant": 4670,
+    "note": "Payée"
    }
   ],
   "especes": [
@@ -639,11 +645,6 @@
     "libelle": "Correction de l'évacuation",
     "mode": "especes",
     "montant": 750
-   },
-   {
-    "libelle": "Dernière facture",
-    "mode": "virement",
-    "montant": 4670
    }
   ],
   "dernier_paiement": {
