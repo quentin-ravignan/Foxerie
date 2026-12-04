@@ -199,7 +199,7 @@ function renderEmploi() {
       <button type="button" class="btn" id="rw-refresh"${profil.reliefweb_appname ? "" : " disabled"}>Relancer la recherche</button>
     </div>
     ${etat}
-    <div class="offres">${list.map(carteOffre).join("") || `<p class="empty">Aucune offre au-dessus de ${min}/100 dans ce filtre.</p>`}</div>
+    <div class="offres">${list.map(carteOffre).join("") || (all.length ? `<p class="empty">Aucune offre au-dessus de ${min}/100 dans ce filtre.</p>` : `<div class="card waiting"><strong>Pas encore d'offre ici</strong><span class="muted">Les sites d'offres ne se lisent pas automatiquement. Ouvre une recherche ci-dessus, et quand une offre te plaît, colle son texte dans « Coller une offre » plus bas : elle apparaîtra ici avec sa note sur 100 et un brouillon de lettre.</span></div>`)}</div>
     <details class="card coller" id="coller-box">
       <summary><b>Coller une offre</b> <span class="muted">(LinkedIn, site d'une ONG, newsletter…)</span></summary>
       <form id="coller-form" autocomplete="off">
