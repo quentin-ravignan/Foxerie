@@ -7,7 +7,7 @@ const EKEY = "foxerie.emploi.v1";
 const ECACHE = "foxerie.emploi.cache.v1";
 let profil = null;
 let estate = store.get(EKEY, { statuts: {}, collees: [], scoreMin: null, filtre: "a_voir" });
-let offresRW = [], rwInfo = { etat: "attente", msg: "" };
+let offresRW = [], offresSel = [], selInfo = null, rwInfo = { etat: "attente", msg: "" };
 const THEMES = {
   digital: { fr: "transformation numérique", en: "digital transformation" },
   ai: { fr: "IA", en: "AI" },
@@ -81,7 +81,7 @@ async function chercherRW(force) {
 }
 
 function toutesOffres() {
-  return [...offresRW, ...estate.collees].map(o => {
+  return [...offresSel, ...offresRW, ...estate.collees].map(o => {
     const n = noterOffre(o);
     return { ...o, ...n, langue: o.langue || langueDe(o.texte), statut: estate.statuts[o.id] || null };
   });
@@ -142,7 +142,7 @@ function carteOffre(o) {
     <div class="offre-score ${cls}" title="Correspondance avec ton profil"><b>${o.score}</b><small>/100</small></div>
     <div class="offre-main">
       <h3>${o.lien ? `<a href="${esc(o.lien)}" target="_blank" rel="noopener">${esc(o.titre)}</a>` : esc(o.titre)}</h3>
-      <div class="offre-meta">${[o.organisation, o.pays].filter(Boolean).map(esc).join(" · ")}${o.cloture ? ` · <span class="${/dans [0-6] j|aujourd/.test(joursRestants(o.cloture)) ? "neg" : ""}">${joursRestants(o.cloture)}</span>` : ""} · <span class="chip">${esc(o.source)}</span>${o.statut ? ` <span class="pill ${o.statut}">${STATUTS[o.statut]}</span>` : ""}</div>
+      <div class="offre-meta">${[o.organisation, o.pays].filter(Boolean).map(esc).join(" · ")}${o.cloture ? ` · <span class="${/dans [0-6] j|aujourd/.test(joursRestants(o.cloture)) ? "neg" : ""}">${joursRestants(o.cloture)}</span>` : ""} · <span class="chip">${esc(o.source)}</span>${o.statut ? ` <span class="pill ${o.statut}">${STATUTS[o.statut]}</span>` : ""}${o.ferme ? ` <span class="pill a_faire">sans doute clôturée</span>` : o.source === "Sélection Claude" ? ` <span class="pill en_cours">à vérifier</span>` : ""}</div>
       <div class="offre-themes">${o.themes.map(t => `<span class="chip">${esc(THEMES[t].fr)}</span>`).join("")}</div>
       <div class="offre-actions">
         <button type="button" class="btn primary" data-act="brouillon">Préparer la candidature</button>
@@ -192,6 +192,7 @@ function renderEmploi() {
   }[rwInfo.etat] || "";
 
   host.innerHTML = `
+    ${selInfo ? `<div class="card sel-info"><strong>Sélection Claude du ${new Date(selInfo.maj).toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}</strong><span class="muted">${esc(selInfo.note)}</span></div>` : ""}
     ${rwInfo.etat === "sans_appname" ? rechercheCard() : ""}
     <div class="card emploi-bar">
       <div class="seg" role="group" aria-label="Filtrer">${[["a_voir", "À voir"], ["interesse", "Intéressé"], ["postule", "Envoyées"], ["ecarte", "Écartées"], ["toutes", "Toutes"]].map(([k, n]) => `<button type="button" data-filtre="${k}" aria-pressed="${filtre === k}">${n}</button>`).join("")}</div>
@@ -272,6 +273,12 @@ function brouillonHtml(o, lang) {
 
 (async function initEmploi() {
   profil = await load("data/profil.json");
+  const sel = await load("data/offres.json");
+  if (sel && sel.offres) {
+    const auj = new Date().toISOString().slice(0, 10);
+    offresSel = sel.offres.map(o => ({ ...o, source: "Sélection Claude", ferme: !!(o.cloture && o.cloture < auj) }));
+    selInfo = { maj: sel.maj, note: sel.note };
+  }
   if (!profil) { $("#emploi-body").innerHTML = `<p class="empty">Impossible de lire <code>data/profil.json</code>.</p>`; return; }
   wireEmploi();
   renderEmploi();

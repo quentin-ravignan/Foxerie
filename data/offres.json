@@ -1,0 +1,46 @@
+{
+  "maj": "2026-12-04",
+  "note": "Offres trouvées par une recherche web de Claude le 4 décembre 2026. Les sites d'offres affichent des dates parfois incohérentes : vérifier sur la page de l'employeur que l'offre est encore ouverte avant de postuler.",
+  "offres": [
+    {
+      "id": "sel-icrc-im",
+      "titre": "Head of Information Management and Governance",
+      "organisation": "CICR (ICRC)",
+      "pays": "Genève, Suisse",
+      "lien": "https://careers.icrc.org/job/Geneva-(GVA)-Head-of-Information-Management-and-Governance-33666/1449893033/",
+      "publie": "2026-11-01",
+      "cloture": null,
+      "texte": "Head of information management and governance at ICRC headquarters, Geneva. Leads information management, data governance and the team in charge. Requires about 15 years of career including 10 years in information management or governance and team management experience. Start February 2027. Humanitarian organisation, digital, data, strategy."
+    },
+    {
+      "id": "sel-irc-ai",
+      "titre": "Manager, AI Transformation Portfolio",
+      "organisation": "International Rescue Committee (IRC)",
+      "pays": "Colombie",
+      "lien": "https://www.unjobnet.org/jobs/detail/irc-manager-ai-transformation-portfolio-90731077",
+      "publie": "2026-11-18",
+      "cloture": null,
+      "texte": "Manager of the AI transformation portfolio at the International Rescue Committee. Manages a portfolio of artificial intelligence projects and digital transformation for humanitarian programmes. Humanitarian or NGO sector experience preferred. Product management, AI, innovation, strategy, team leadership."
+    },
+    {
+      "id": "sel-unhcr-digital",
+      "titre": "Head of Digital Service",
+      "organisation": "HCR (UNHCR)",
+      "pays": "Genève, Suisse",
+      "lien": "https://www.impactpool.org/jobs/1011478",
+      "publie": null,
+      "cloture": null,
+      "texte": "Head of digital service at UNHCR, Geneva. Sets the strategic direction for digital engagement and digital services. Asks for more than 17 years of experience in digital roles, ideally in UN, civil society or NGO settings. Digital transformation, strategy, management. Date of the posting unclear: check that it is still open."
+    },
+    {
+      "id": "sel-nrc-ai",
+      "titre": "AI Product Manager – CLEAR Project",
+      "organisation": "Norwegian Refugee Council (NRC)",
+      "pays": "Kenya ou Belgique",
+      "lien": "https://openedcareer.com/job/ai-product-manager-clear-project-at-norwegian-refugee-council/",
+      "publie": "2026-09-15",
+      "cloture": "2026-10-12",
+      "texte": "AI product manager for the CLEAR project at the Norwegian Refugee Council, reporting to the AI Lead. 5 to 7 years of product management experience. Artificial intelligence, product owner, humanitarian. Deadline in October 2026: probably closed, but NRC may reopen similar AI roles."
+    }
+  ]
+}
